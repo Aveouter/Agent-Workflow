@@ -1,0 +1,58 @@
+{
+  "_legacy_note": "Legacy diagnostic only. research/decision.md is the authoritative gate record.",
+  "current_stage": "implementation_spec",
+  "gates": {
+    "hypothesis": {
+      "status": "approved",
+      "approved_by": "research_lead",
+      "updated_at": "2026-07-08T16:35:10.871563+00:00",
+      "notes": "hypothesis is ready; first experiment precheck was blocked and later resolved in decision.md"
+    },
+    "experiment": {
+      "status": "approved",
+      "approved_by": "research_lead",
+      "updated_at": "2026-07-08T17:00:00+00:00",
+      "notes": "decision.md approves experiment gate after second-round reviewer precheck"
+    },
+    "implementation": {
+      "status": "approved_narrow_diagnostic_slice",
+      "approved_by": "research_lead",
+      "updated_at": "2026-07-09T00:00:00+00:00",
+      "notes": "synced from research/decision.md Current Decision Block; legacy diagnostic only"
+    }
+  },
+  "history": [
+    {
+      "event": "gate_status",
+      "gate": "hypothesis",
+      "status": "approved",
+      "by": "research_lead",
+      "notes": "hypothesis is ready; first experiment precheck was blocked and later resolved in decision.md",
+      "timestamp": "2026-07-08T16:35:10.871563+00:00"
+    },
+    {
+      "event": "gate_status",
+      "gate": "experiment",
+      "status": "blocked",
+      "by": "research_lead",
+      "notes": "reviewer precheck found baseline provenance, split policy, controls, budget, and frequency-band blockers",
+      "timestamp": "2026-07-08T16:35:11.003646+00:00"
+    },
+    {
+      "event": "legacy_sync",
+      "gate": "experiment",
+      "status": "approved",
+      "by": "research_lead",
+      "notes": "synced to decision.md; workflow_state.json is legacy diagnostic only",
+      "timestamp": "2026-07-08T17:00:00+00:00"
+    },
+    {
+      "event": "legacy_sync",
+      "gate": "implementation",
+      "status": "approved_narrow_diagnostic_slice",
+      "by": "research_lead",
+      "notes": "synced to decision.md Current Decision Block; workflow_state.json is legacy diagnostic only",
+      "timestamp": "2026-07-09T00:00:00+00:00"
+    }
+  ]
+}

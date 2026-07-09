@@ -1,0 +1,71 @@
+project: OpenSGG AAAI SGG research workflow
+schema: opensgg_research_state_v1
+last_updated: "2026-07-09"
+
+authority:
+  gate_source: research/decision.md
+  subagent_roster: research/agent_roster.md
+  runtime_environment: research/runtime_environment.md
+  legacy_state: research/workflow_state.json
+  note: research/decision.md is the only authoritative gate record.
+
+current_focus:
+  track: EG-PLR
+  stage: predicate_aware_verifier_diagnostic_implementation
+  next_owner: coding_agent
+  next_required_file: tools/analysis/build_eg_plr_verifier_diagnostic_gate.py
+  implementation_allowed: true
+  reason: research/decision.md approves a narrow implementation gate for the predicate-aware verifier diagnostic slice only.
+
+gates:
+  hypothesis:
+    status: approved
+    source: research/decision.md
+  experiment:
+    status: approved
+    source: research/decision.md
+  implementation:
+    status: approved_narrow_diagnostic_slice
+    source: research/decision.md
+
+loops:
+  inner_loop:
+    purpose: Execute bounded experiments only after gates approve them.
+    allowed_now: true
+    blocker: full training and claim-supporting benchmark runs remain unapproved
+    allowed_scope:
+      - tools/analysis/build_eg_plr_verifier_diagnostic_gate.py
+      - tools/analysis/check_eg_plr_verifier_diagnostic_gate.py
+      - tests/analysis/test_eg_plr_verifier_diagnostic_gate.py
+  outer_loop:
+    purpose: Synthesize evidence, update claims, revise hypotheses and plans.
+    cadence: after each review, failed run, completed diagnostic, or result batch
+    required_outputs:
+      - research/findings.md
+      - research/research_log.md
+      - research/decision.md
+
+active_hypotheses:
+  - id: EG-PLR-PredCls-VG-001
+    file: research/hypothesis.md
+    status: approved_for_predicate_aware_verifier_experiment_gate
+    claim_boundary: project-internal PredCls SGG claim only
+
+blocked_claims:
+  - official EGTR PredCls reproduction
+  - SGCls/SGDet claim support
+  - open-vocabulary SGG claim support
+  - visual grounding or causal visual verification claim without stronger evidence
+  - external verifier-paper framing retired by user instruction
+  - any benchmark conclusion from smoke-only, random-init, no-checkpoint, all-zero, or protocol-mismatched runs
+
+required_memory_files:
+  shared:
+    - research/README.md
+    - research/research_state.yaml
+    - research/research_log.md
+    - research/findings.md
+    - research/agent_roster.md
+    - research/runtime_environment.md
+    - research/decision.md
+  per_agent_dir: research/agent_memory
